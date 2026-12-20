@@ -1,0 +1,155 @@
+    /* Custom Typography & Palette Variables */
+    :root {
+      --bg-cream: #f8f5ec;
+      --olive-dark: #454f25;
+      --olive-mid: #5b6633;
+      --rust-orange: #d9411e;
+      --rust-soft: #e06d53;
+      --text-muted: #5a5d47;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--olive-dark);
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    .font-subtitle {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* Subtle paper grain texture overlay */
+    .paper-texture {
+      background-image: radial-gradient(rgba(69, 79, 37, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* Title entrance animation */
+    @keyframes fadeSlideDown {
+      0% {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-hero-title {
+      animation: fadeSlideDown 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Subtle floating/breathing animation for snails */
+    @keyframes snailBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.5px); }
+    }
+
+    .snail-float {
+      animation: snailBob 3.8s ease-in-out infinite;
+    }
+
+    .snail-float-delayed {
+      animation: snailBob 4.2s ease-in-out 1.1s infinite;
+    }
+
+    /* Pulsing live dot next to KAM */
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.2); opacity: 0.75; }
+    }
+
+    .kam-dot {
+      animation: pulseDot 2.2s ease-in-out infinite;
+    }
+
+    /* Cat walking animations */
+    @keyframes catWalkCycle {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      25% { transform: translateY(-3px) rotate(-1deg); }
+      50% { transform: translateY(0px) rotate(0deg); }
+      75% { transform: translateY(-3px) rotate(1deg); }
+    }
+
+    @keyframes tailWag {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(10deg); }
+    }
+
+    @keyframes legSwingFront {
+      0%, 100% { transform: rotate(-18deg); }
+      50% { transform: rotate(18deg); }
+    }
+
+    @keyframes legSwingBack {
+      0%, 100% { transform: rotate(18deg); }
+      50% { transform: rotate(-18deg); }
+    }
+
+    .cat-bob {
+      animation: catWalkCycle 0.65s ease-in-out infinite;
+    }
+
+    .cat-tail {
+      transform-origin: 42px 58px;
+      animation: tailWag 1.4s ease-in-out infinite;
+    }
+
+    .leg-front {
+      transform-origin: 85px 78px;
+      animation: legSwingFront 0.65s ease-in-out infinite;
+    }
+
+    .leg-back {
+      transform-origin: 50px 78px;
+      animation: legSwingBack 0.65s ease-in-out infinite;
+    }
+
+    .leg-front-alt {
+      transform-origin: 78px 78px;
+      animation: legSwingBack 0.65s ease-in-out infinite;
+    }
+
+    .leg-back-alt {
+      transform-origin: 44px 78px;
+      animation: legSwingFront 0.65s ease-in-out infinite;
+    }
+
+    .paused * {
+      animation-play-state: paused !important;
+    }
+
+    /* Ground horizon line */
+    .ground-line {
+      background: linear-gradient(90deg, transparent 0%, rgba(168, 166, 130, 0.35) 15%, rgba(168, 166, 130, 0.35) 85%, transparent 100%);
+    }
+
+    /* Category hover effect */
+    .cat-link {
+      position: relative;
+      transition: transform 0.25s ease, color 0.25s ease;
+    }
+    .cat-link::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      background-color: currentColor;
+      transition: width 0.25s ease, left 0.25s ease;
+    }
+    .cat-link:hover {
+      transform: translateY(-2px);
+    }
+    .cat-link:hover::after {
+      width: 100%;
+      left: 0;
+    }
+    .cat-link.active::after {
+      width: 100%;
+      left: 0;
+    }
